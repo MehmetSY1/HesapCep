@@ -5,6 +5,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Proje dosyalarini bul
+        run: |
+          if [ ! -f package.json ]; then
+            for z in *.zip; do [ -f "$z" ] && unzip -o "$z" -d acilan; done
+            p=$(find . -name package.json -not -path '*/node_modules/*' | head -1)
+            [ -z "$p" ] && { echo "package.json yuklenmemis"; exit 1; }
+            cp -r "$(dirname "$p")"/. .
+          fi
       - uses: actions/setup-node@v5
         with:
           node-version: 24
