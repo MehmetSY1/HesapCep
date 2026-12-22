@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HesapCep</title>
+<link rel="stylesheet" href="./css/themes.css"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/components.css"></head>
+<body>
+<main>
+<section data-ekran="ana"><h1>HesapCep</h1><p>Ne hesaplamak istiyorsun?</p>
+<input id="ara" type="search" placeholder="Hesaplayıcı ara" aria-label="Hesaplayıcı ara"><div id="hizli" class="liste"></div></section>
+<section data-ekran="hesaplar" hidden><h1>Hesaplamalar</h1><div id="tumu" class="liste"></div></section>
+<section data-ekran="ayarlar" hidden><h1>Ayarlar</h1>
+<label class="satir">Koyu tema<input type="checkbox" id="tema"></label>
+<h2>Hakkında</h2><p>HesapCep, sürüm 1.0.0. Hesaplamalar internet olmadan, cihazında yapılır.</p>
+<h2>Gizlilik politikası</h2><p>Girdiğin veriler sunucuya gönderilmez ve kalıcı olarak saklanmaz. Kopyalama ve paylaşma yalnızca sen istediğinde çalışır; paylaştığın metin seçtiğin uygulamaya aktarılır.</p>
+<h2>Kullanım bilgisi</h2><p>Sonuçlar bilgilendirme amaçlıdır; finansal veya tıbbi danışmanlık değildir. Hata bildirmek için sonucu “Paylaş” ile geliştiriciye gönderebilirsin.</p></section>
+</main>
+<nav><button data-sekme="ana">Ana Sayfa</button><button data-sekme="hesaplar">Hesaplamalar</button><button data-sekme="ayarlar">Ayarlar</button></nav>
+<dialog id="hesap" aria-labelledby="baslik">
+<header><button id="kapat" type="button">Geri</button><h2 id="baslik"></h2></header>
+<form id="form" novalidate><div id="alanlar"></div><button class="ana">Hesapla</button></form>
+<p id="mesaj" role="status"></p>
+<div id="sonuc" hidden></div>
+<div id="eylemler" hidden><button id="kopyala">Kopyala</button><button id="paylas">Paylaş</button><button id="ekle">Karşılaştır</button></div>
+<p id="formul"></p><div id="karsilastirma"></div>
+</dialog>
+<script type="module" src="./js/app.js"></script>
+</body></html>
